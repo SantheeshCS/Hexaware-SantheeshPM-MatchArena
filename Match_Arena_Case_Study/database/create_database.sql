@@ -1,0 +1,6 @@
+-- CREATE DATABASE
+CREATE DATABASE MatchArenaDB;
+GO
+
+USE MatchArenaDB;
+GO

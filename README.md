@@ -4,7 +4,7 @@
 
 Match Arena tracks players as they join a matchmaking queue, play team matches and earn a new skill rating after each result. The sample data covers 20 players across five regions, with two completed matches per region.
 
-[View the entity relationship diagram](./database/MatchArena_ERD.png)
+[View the entity relationship diagram](./Match_Arena_Case_Study/database/MatchArena_ERD.png)
 
 ## Run the scripts
 
@@ -12,10 +12,10 @@ Connect to Microsoft SQL Server in SQL Server Management Studio (SSMS). Start wi
 
 | Step | Script | Purpose |
 | --- | --- | --- |
-| 1 | [create_database.sql](./database/create_database.sql) | Create and select `MatchArenaDB`. |
-| 2 | [create_table.sql](./database/create_table.sql) | Create six tables, their keys and defaults, and an index on queue region and status. |
-| 3 | [insert_data.sql](./database/insert_data.sql) | Load the sample players, queue entries, matches, teams and results, then calculate rating history. |
-| 4 | [verify_constraint.sql](./database/verify_constraint.sql) | Test valid and invalid records, add five check constraints and list the database constraints and queue indexes. |
+| 1 | [create_database.sql](./Match_Arena_Case_Study/database/create_database.sql) | Create and select `MatchArenaDB`. |
+| 2 | [create_table.sql](./Match_Arena_Case_Study/database/create_table.sql) | Create six tables, their keys and defaults, and an index on queue region and status. |
+| 3 | [insert_data.sql](./Match_Arena_Case_Study/database/insert_data.sql) | Load the sample players, queue entries, matches, teams and results, then calculate rating history. |
+| 4 | [verify_constraint.sql](./Match_Arena_Case_Study/database/verify_constraint.sql) | Test valid and invalid records, add five check constraints and list the database constraints and queue indexes. |
 
 Run the sample data script once, before testing constraints. It uses fixed player and match IDs that assume both sequences start at 1.
 

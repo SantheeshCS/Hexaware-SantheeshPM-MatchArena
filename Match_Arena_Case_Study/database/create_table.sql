@@ -82,3 +82,27 @@ SELECT * FROM MatchParticipant;
 SELECT * FROM MatchResult;
 
 SELECT * FROM LeaderboardEntry;
+
+
+ALTER TABLE Player
+ADD CONSTRAINT CK_Player_SkillRating
+CHECK (SkillRating >= 0);
+
+ALTER TABLE MatchmakingQueue
+ADD CONSTRAINT CK_MatchmakingQueue_SkillRating
+CHECK (SkillRating >= 0);
+
+ALTER TABLE MatchParticipant
+ADD CONSTRAINT CK_MatchParticipant_Team
+CHECK (Team > 0);
+
+ALTER TABLE MatchResult
+ADD CONSTRAINT CK_MatchResult_WinningTeam
+CHECK (WinningTeam > 0);
+
+ALTER TABLE LeaderboardEntry
+ADD CONSTRAINT CK_LeaderboardEntry_SkillRating
+CHECK (SkillRating >= 0);
+GO
+
+

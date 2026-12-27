@@ -43,7 +43,7 @@ begin
 				cast('2026-12-20T08:00:00' as datetime2(6)))),
 		case
 			when @round <= 7 then 'Cancelled'
-			when @round <= 8 then 'Matched'
+			when @round <= 9 then 'Matched'
 			else 'Waiting'
 		end
 	from Player;

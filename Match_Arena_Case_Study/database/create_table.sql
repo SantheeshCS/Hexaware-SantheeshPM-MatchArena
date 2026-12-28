@@ -5,7 +5,10 @@ create table Player(
 	UserName nvarchar(50) not null unique,
 	Region nvarchar(20) not null,
 	SkillRating int not null default 1000,
-	Status nvarchar(20) default 'Offline'
+	Status nvarchar(20) not null default 'Offline',
+
+	constraint CK_Player_SkillRating
+	check (SkillRating >= 0)
 );
 go
 
@@ -15,10 +18,13 @@ create table MatchmakingQueue(
 	Region nvarchar(20) not null,
 	SkillRating int not null,
 	JoinedAt Datetime2(6) not null,
-	Status nvarchar(20) default 'Waiting',
+	Status nvarchar(20) not null default 'Waiting',
 
 	constraint fk_MatchmakingQueue_Player foreign key (PlayerId)
 	references Player(PlayerId),
+
+	constraint CK_MatchmakingQueue_SkillRating
+	check (SkillRating >= 0),
 
 	index idx_MatchmakingQueue_Region_Status (Region , Status)
 );
@@ -28,7 +34,7 @@ create table [Match] (
 	MatchId int identity(1,1) primary key,
 	Region nvarchar(20) not null,
 	FormedAt datetime2(6) not null,
-	Status nvarchar(20) default 'InProgress'
+	Status nvarchar(20) not null default 'InProgress'
 );
 go
 
@@ -40,6 +46,9 @@ create table MatchParticipant(
 
 	constraint fk_MatchParticipant_Match foreign key (MatchId)
 	references [Match](MatchId),
+
+	constraint CK_MatchParticipant_Team
+	check (Team > 0),
 
 	constraint fk_MatchParticipant_Player foreign key(PlayerId)
 	references Player(PlayerId)
@@ -53,7 +62,10 @@ create table MatchResult(
 	RecordedAt datetime2(6) not null,
 
 	constraint fk_MatchResult_Match foreign key (MatchId)
-	references [Match](MatchId)
+	references [Match](MatchId),
+
+	constraint CK_MatchResult_WinningTeam
+	check (WinningTeam > 0)
 );
 go
 
@@ -64,7 +76,10 @@ create table LeaderboardEntry(
 	UpdatedAt datetime2(6) not null,
 
 	constraint fk_LeaderboardEntry_Player foreign key (PlayerId)
-	references Player(PlayerId)
+	references Player(PlayerId),
+
+	constraint CK_LeaderboardEntry_SkillRating
+	check (SkillRating >= 0)
 );
 go
 
@@ -82,27 +97,3 @@ SELECT * FROM MatchParticipant;
 SELECT * FROM MatchResult;
 
 SELECT * FROM LeaderboardEntry;
-
-
-ALTER TABLE Player
-ADD CONSTRAINT CK_Player_SkillRating
-CHECK (SkillRating >= 0);
-
-ALTER TABLE MatchmakingQueue
-ADD CONSTRAINT CK_MatchmakingQueue_SkillRating
-CHECK (SkillRating >= 0);
-
-ALTER TABLE MatchParticipant
-ADD CONSTRAINT CK_MatchParticipant_Team
-CHECK (Team > 0);
-
-ALTER TABLE MatchResult
-ADD CONSTRAINT CK_MatchResult_WinningTeam
-CHECK (WinningTeam > 0);
-
-ALTER TABLE LeaderboardEntry
-ADD CONSTRAINT CK_LeaderboardEntry_SkillRating
-CHECK (SkillRating >= 0);
-GO
-
-

@@ -1,10 +1,10 @@
 # Match Arena Case Study
 
-## Phase 1 – SQL Server database
+## Sprint 1 – SQL Server database
 
 Match Arena tracks players as they join a matchmaking queue, play team matches and earn a new skill rating after each result. The sample data covers 20 players across five regions, with two completed matches per region.
 
-[View the entity relationship diagram](./Match_Arena_Case_Study/database/MatchArena_ERD.png)
+[Case study requirements](./Match_Arena_Case_Study/docs/case_study_requirements.md) · [ER diagram](./Match_Arena_Case_Study/docs/MatchArena_ERD.png)
 
 ## Run the scripts
 
@@ -13,13 +13,15 @@ Connect to Microsoft SQL Server in SQL Server Management Studio (SSMS). Start wi
 | Step | Script | Purpose |
 | --- | --- | --- |
 | 1 | [create_database.sql](./Match_Arena_Case_Study/database/create_database.sql) | Create and select `MatchArenaDB`. |
-| 2 | [create_table.sql](./Match_Arena_Case_Study/database/create_table.sql) | Create six tables, their keys and defaults, and an index on queue region and status. |
+| 2 | [create_table.sql](./Match_Arena_Case_Study/database/create_table.sql) | Create six tables, their keys and defaults, five check constraints and an index on queue region and status. |
 | 3 | [insert_data.sql](./Match_Arena_Case_Study/database/insert_data.sql) | Load the sample players, queue entries, matches, teams and results, then calculate rating history. |
-| 4 | [verify_constraint.sql](./Match_Arena_Case_Study/database/verify_constraint.sql) | Test valid and invalid records, add five check constraints and list the database constraints and queue indexes. |
+| 4 | [verify_constraint.sql](./Match_Arena_Case_Study/database/verify_constraint.sql) | Test valid and invalid records and list the database constraints and queue indexes. |
 
 Run the sample data script once, before testing constraints. It uses fixed player and match IDs that assume both sequences start at 1.
 
-**Expected errors in step 4** – SQL Server should reject examples such as a duplicate username, a missing player reference and a negative rating. The script rolls back test inserts. The five `CHECK` constraints remain in the database, so skip the `ALTER TABLE` block when repeating the tests.
+**Before running step 4**, skip the five `ALTER TABLE` statements between tests 15 and 16. Step 2 already creates these constraints. In SSMS, run the sections above and below that block separately.
+
+**Expected errors in step 4** – SQL Server should reject examples such as a duplicate username, a missing player reference and a negative rating. The script rolls back test inserts.
 
 ## Check the sample data
 
